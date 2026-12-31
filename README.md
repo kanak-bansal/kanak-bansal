@@ -65,12 +65,12 @@ Select a card to open its repository. CodeBlue, OnSite and the post-quantum benc
 ### Recent activity
 
 <!-- activity:start -->
+- `31 Dec` Opened [fix(worker): Finish deleting a dataset when GitHub is unavailable](https://github.com/OpenNeuroOrg/openneuro/pull/4232) in OpenNeuroOrg/openneuro
 - `31 Dec` Opened [Fixed an issue where the SQL of a domain on a time, timestamp or array type with a length was invalid.](https://github.com/pgadmin-org/pgadmin4/pull/11250) in pgadmin-org/pgadmin4
 - `30 Dec` Merged [feat(loans): offer to undo a waived charge](https://github.com/apache/fineract-backoffice-ui/pull/986) in apache/fineract-backoffice-ui
 - `30 Dec` Opened [Don't find encodings on Object.prototype in invalid-content](https://github.com/hyperjump-io/json-schema/pull/217) in hyperjump-io/json-schema
 - `29 Dec` Opened [feat(groups): transfer clients to another group](https://github.com/apache/fineract-backoffice-ui/pull/988) in apache/fineract-backoffice-ui
 - `29 Dec` Opened [fix(shared): keep a control disabled when its permission is held](https://github.com/apache/fineract-backoffice-ui/pull/987) in apache/fineract-backoffice-ui
-- `29 Dec` Opened [feat(loans): offer to undo a waived charge](https://github.com/apache/fineract-backoffice-ui/pull/986) in apache/fineract-backoffice-ui
 <!-- activity:end -->
 
 ## Contributions
