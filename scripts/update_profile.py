@@ -130,6 +130,7 @@ def languages_card(data, narrow=False):
     nodes = data["user"]["repositories"]["nodes"] + [data.get(f"team{i}") for i in range(len(TEAM_REPOS))]
     for repo in filter(None, nodes):
         repos[repo["nameWithOwner"]] = repo
+    repos.pop(f"{LOGIN}/{LOGIN}", None)  # this repository is not a project
     for repo in repos.values():
         for edge in repo["languages"]["edges"]:
             name = edge["node"]["name"]
