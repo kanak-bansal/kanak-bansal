@@ -206,10 +206,9 @@ def merged_table(data):
 
 def activity_list(data):
     events = []
-    for p in pull_requests(data):
-        events.append((p["createdAt"], "Opened", p))
-        if p["mergedAt"]:
-            events.append((p["mergedAt"], "Merged", p))
+    for p in pull_requests(data):  # one line per pull request, at its latest step
+        merged = p["mergedAt"]
+        events.append((merged or p["createdAt"], "Merged" if merged else "Opened", p))
     events = sorted(events, key=lambda e: e[0], reverse=True)[:6]
     if not events:
         raise RuntimeError("no activity returned")
