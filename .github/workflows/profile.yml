@@ -1,0 +1,40 @@
+name: Profile stats
+
+on:
+  schedule:
+    - cron: "43 */6 * * *" # every 6 hours
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - scripts/**
+      - .github/workflows/profile.yml
+
+permissions:
+  contents: read
+
+concurrency:
+  group: profile-assets # shared with snake.yml so the two never push at once
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write # commit the generated SVGs and README sections
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+
+      - name: Update cards and README sections
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 scripts/update_profile.py
+
+      # Runs even if one card failed: the script leaves failed cards untouched.
+      - name: Commit changes
+        if: ${{ !cancelled() }}
+        run: |
+          bash scripts/commit.sh "chore: update profile stats"
